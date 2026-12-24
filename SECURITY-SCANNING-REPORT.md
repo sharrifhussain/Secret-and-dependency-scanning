@@ -9,13 +9,14 @@ OWASP-ZAP-DAST-Project
 ## 1. GitLeaks - Secret Scanning
 
 - Tool: GitLeaks
-- Scan scope: Project repository and Git history
-- Commits scanned: 5
+- Scan scope: Repository and Git history
+- Commits scanned: 6
 - Secrets detected: 0
 - Result: PASS
-- Remediation: No exposed secrets detected.
 
-Evidence: gitleaks-report.json
+Evidence:
+- gitleaks-report.json
+- gitleaks-scan.log
 
 ## 2. pip-audit - Dependency Scanning
 
@@ -26,7 +27,9 @@ Evidence: gitleaks-report.json
 - Vulnerable packages requiring updates: 0
 - Result: PASS
 
-Evidence: pip-audit-report.json
+Evidence:
+- requirements.txt
+- pip-audit-report.json
 
 ## 3. Audited Dependencies
 
@@ -43,24 +46,26 @@ Evidence: pip-audit-report.json
 ## 4. Dependency Remediation
 
 No vulnerable dependencies were identified.
-Therefore, no dependency upgrades were required.
+No dependency upgrades were required.
 
 ## 5. Final Verification
 
 - GitLeaks scan: PASS
-- pip-audit scan: PASS
+- Commits scanned: 6
 - Secret findings: 0
+- pip-audit scan: PASS
+- Packages audited: 7
 - Known dependency vulnerabilities: 0
 - JSON reports generated: YES
 
 ## 6. Conclusion
 
-Secret scanning and Python dependency auditing were
-completed successfully.
+Secret scanning and Python dependency auditing
+were completed successfully.
 
 No exposed secrets or known vulnerable dependencies
 were identified in the scanned repository and
 requirements.
 
-The scan results have been documented for security
-review and project submission.
+All scan reports and dependency evidence are included
+for security review and project submission.
